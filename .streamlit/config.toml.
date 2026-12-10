@@ -1,0 +1,8 @@
+# Tema de SubvenIA: todo en azul petróleo oscuro
+[theme]
+base = "dark"
+primaryColor = "#ff5a3c"
+backgroundColor = "#072a33"
+secondaryBackgroundColor = "#0b3c49"
+textColor = "#e8f1f2"
+font = "sans serif"
