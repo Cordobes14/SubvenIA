@@ -1,0 +1,44 @@
+name: Actualizar SubvenIA
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar requests
+        run: pip install requests
+
+      - name: Instalar Ollama y el modelo
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /dev/null 2>&1 &
+          sleep 10
+          ollama pull llama3.2
+
+      - name: Descargar ayudas nuevas
+        run: python guardar.py
+
+      - name: Resumir con IA
+        run: python resumir.py
+
+      - name: Guardar la base de datos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add subvenciones.db
+          git commit -m "Actualización diaria" || echo "Sin cambios"
+          git push
