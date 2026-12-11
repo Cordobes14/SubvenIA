@@ -41,7 +41,7 @@ for columna in ["resumen", "sector"]:
         pass
 
 filas = conexion.execute(
-    "SELECT id, descripcion, organismo FROM convocatorias WHERE resumen IS NULL LIMIT 50"
+    "SELECT id, descripcion, organismo FROM convocatorias WHERE resumen IS NULL LIMIT 300"
 ).fetchall()
 
 for id_ayuda, descripcion, organismo in filas:
